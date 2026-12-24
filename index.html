@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BROKENSILENZE - Dijital Mağaza & İçerik Platformu</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Üst Menü -->
+  <header class="topbar">
+    <div class="brand">BROKENSILENZE</div>
+    <div class="topbar-actions">
+      <input type="text" id="searchInput" placeholder="Ürün veya içerik ara..." />
+      <button class="btn-outline" id="openAdminBtn">Yönetim</button>
+      <button class="btn-primary" id="openAuthBtn">Giriş Yap</button>
+    </div>
+  </header>
+
+  <!-- Hero Alanı -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <h1 class="hero-title">BROKENSILENZE</h1>
+    <p class="hero-sub">Dijital ürünler, özel içerikler ve fırsatlar tek platformda.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="filterItems('all')">Keşfet</button>
+      <button class="btn-outline" onclick="filterItems('dijital')">Mağaza</button>
+    </div>
+  </section>
+
+  <!-- Reklam Alanı (Üst Banner) -->
+  <div class="ad-banner">
+    <span>Reklam Alanı (728x90 / Sponsorlu İçerik)</span>
+  </div>
+
+  <!-- Ana İçerik -->
+  <main class="layout">
+    <!-- Sol Filtre Menüsü -->
+    <aside class="sidebar">
+      <h3>Kategoriler</h3>
+      <button class="filter-btn active" onclick="filterItems('all', this)">Tümü</button>
+      <button class="filter-btn" onclick="filterItems('dijital', this)">Dijital Ürünler</button>
+      <button class="filter-btn" onclick="filterItems('ortaklik', this)">Satış Ortaklığı</button>
+      <button class="filter-btn" onclick="filterItems('ucretsiz', this)">Ücretsiz Kaynaklar</button>
+      <button class="filter-btn" onclick="filterItems('vip', this)">VIP Üyelik</button>
+
+      <div class="sidebar-ad">
+        <span>Sponsorlu Alan</span>
+      </div>
+    </aside>
+
+    <!-- Kart Vitrini -->
+    <section class="grid" id="cardGrid"></section>
+  </main>
+
+  <!-- Giriş / Üyelik Penceresi -->
+  <div class="modal" id="authModal">
+    <div class="modal-box">
+      <span class="close" id="closeAuth">&times;</span>
+      <h2>Üye Girişi</h2>
+      <input type="email" id="loginEmail" placeholder="E-posta adresin" />
+      <input type="password" id="loginPass" placeholder="Şifren" />
+      <button class="btn-primary full" id="fakeLoginBtn">Giriş Yap</button>
+      <p class="muted">Gerçek üyelik sistemi bir sonraki adımda Supabase/Firebase ile bağlanacak.</p>
+    </div>
+  </div>
+
+  <!-- Yönetim Paneli Penceresi -->
+  <div class="modal" id="adminModal">
+    <div class="modal-box">
+      <span class="close" id="closeAdmin">&times;</span>
+      <h2>Hızlı Ürün Ekle (Demo)</h2>
+      <input type="text" id="newTitle" placeholder="Ürün / İçerik başlığı" />
+      <select id="newCategory">
+        <option value="dijital">Dijital Ürünler</option>
+        <option value="ortaklik">Satış Ortaklığı</option>
+        <option value="ucretsiz">Ücretsiz Kaynaklar</option>
+        <option value="vip">VIP Üyelik</option>
+      </select>
+      <input type="text" id="newPrice" placeholder="Fiyat (Örn: ₺149 veya Ücretsiz)" />
+      <button class="btn-primary full" id="addItemBtn">Vitrine Ekle</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
