@@ -12,7 +12,10 @@ const adminModal = document.getElementById("adminModal");
 
 async function loadItems() {
   const { data, error } = await sb.from("items").select("*").order("created_at", { ascending: false });
-  if (error) { if (grid) grid.innerHTML = "<p style=color:#f87171;padding:20px>Hata: " + error.message + "</p>"; return; }
+  if (error) {
+    if (grid) grid.innerHTML = `<p style="color:#f87171;padding:20px;">Hata: ${error.message}</p>`;
+    return;
+  }
   items = data || [];
   render();
 }
@@ -20,7 +23,7 @@ async function loadItems() {
 function render() {
   if (!grid) return;
   const filtered = items.filter(it => {
-    const matchCat = activeCat === "all" || it.cat === activeCat;
+    const matchCat = activeCat === "all" || it.cat === activeCat || (activeCat === "ortaklik" && it.cat === "affiliate");
     const matchSearch = (it.title || "").toLowerCase().includes(searchTerm) || (it.desc || "").toLowerCase().includes(searchTerm);
     return matchCat && matchSearch;
   });
@@ -44,10 +47,15 @@ function render() {
 window.openDetail = async function(id) {
   const it = items.find(x => x.id === id);
   if (!it) return;
-  const del = confirm(`${it.title}\nFiyat: ${it.price}\n\n${it.desc || ""}\n\n(Bu ürünü vitrinden kaldırmak için 'Tamam'a, kapatmak için 'İptal'e bas)`);
-  if (del) {
-    await sb.from("items").delete().eq("id", id);
-    loadItems();
+  if (it.link && it.link !== "#") {
+    const go = confirm(`${it.title}\nFiyat: ${it.price}\n\n${it.desc || ""}\n\nÜrüne/linke gitmek için 'Tamam'a bas.`);
+    if (go) window.open(it.link, "_blank");
+  } else {
+    const del = confirm(`${it.title}\nFiyat: ${it.price}\n\n${it.desc || ""}\n\n(Bu ürünü vitrinden kaldırmak için 'Tamam'a, kapatmak için 'İptal'e bas)`);
+    if (del) {
+      await sb.from("items").delete().eq("id", id);
+      loadItems();
+    }
   }
 };
 
@@ -78,16 +86,17 @@ document.getElementById("addItemBtn")?.addEventListener("click", async () => {
   const title = document.getElementById("newTitle").value.trim();
   const cat = document.getElementById("newCategory").value;
   const price = document.getElementById("newPrice").value.trim() || "Ücretsiz";
+  const desc = document.getElementById("newDesc")?.value.trim() || "Yeni eklenen vitrin içeriği.";
+  const img = document.getElementById("newImg")?.value.trim() || "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&q=80";
+  const link = document.getElementById("newLink")?.value.trim() || "#";
   if (!title) return;
-  const { error } = await sb.from("items").insert([{
-    title, cat, price,
-    desc: "Yeni eklenen vitrin içeriği.",
-    img: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&q=80",
-    link: "#"
-  }]);
+  const { error } = await sb.from("items").insert([{ title, cat, price, desc, img, link }]);
   if (error) { alert("Hata: " + error.message); return; }
   document.getElementById("newTitle").value = "";
   document.getElementById("newPrice").value = "";
+  if (document.getElementById("newDesc")) document.getElementById("newDesc").value = "";
+  if (document.getElementById("newImg")) document.getElementById("newImg").value = "";
+  if (document.getElementById("newLink")) document.getElementById("newLink").value = "";
   if (adminModal) adminModal.style.display = "none";
   loadItems();
 });
