@@ -74,7 +74,7 @@ if (searchInput) {
 }
 
 document.getElementById("loginBtn")?.addEventListener("click", () => { if (authModal) authModal.style.display = "flex"; });
-document.getElementById("adminBtn")?.addEventListener("click", () => { if (adminModal) adminModal.style.display = "flex"; });
+document.getElementById("openAdminBtn")?.addEventListener("click", () => { if (adminModal) adminModal.style.display = "flex"; });
 document.getElementById("closeAuth")?.addEventListener("click", () => { if (authModal) authModal.style.display = "none"; });
 document.getElementById("closeAdmin")?.addEventListener("click", () => { if (adminModal) adminModal.style.display = "none"; });
 document.getElementById("fakeLoginBtn")?.addEventListener("click", () => {
