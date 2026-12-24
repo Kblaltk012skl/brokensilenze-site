@@ -107,3 +107,11 @@ body { background: #0a0a0f; color: #f1f1f7; min-height: 100vh; }
   .sidebar h3, .sidebar-ad { display: none; }
 }
 .badge{background:rgba(12,12,22,.85);border:1px solid #7c4dff;color:#e9d5ff;font-size:.7rem;text-transform:uppercase;padding:3px 8px;border-radius:6px;}
+@media (max-width: 720px) {
+  .topbar { padding: 10px 12px; gap: 8px; }
+  .topbar-actions { width: 100%; justify-content: space-between; }
+  .topbar-actions input { flex: 1; min-width: 110px; }
+  .btn-primary, .btn-outline { padding: 7px 10px; font-size: 0.82rem; }
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .card-cover { height: 120px; }
+}
