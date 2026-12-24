@@ -73,7 +73,7 @@ if (searchInput) {
   searchInput.oninput = e => { searchTerm = e.target.value.toLowerCase(); render(); };
 }
 
-document.getElementById("loginBtn")?.addEventListener("click", () => { if (authModal) authModal.style.display = "flex"; });
+document.getElementById("openAuthBtn")?.addEventListener("click", () => { if (authModal) authModal.style.display = "flex"; });
 document.getElementById("openAdminBtn")?.addEventListener("click", () => { if (adminModal) adminModal.style.display = "flex"; });
 document.getElementById("closeAuth")?.addEventListener("click", () => { if (authModal) authModal.style.display = "none"; });
 document.getElementById("closeAdmin")?.addEventListener("click", () => { if (adminModal) adminModal.style.display = "none"; });
