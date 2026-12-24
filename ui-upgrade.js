@@ -81,3 +81,31 @@ st.textContent = `
   .card:hover { transform: translateY(-4px); box-shadow: 0 10px 26px rgba(124,58,237,0.28); border-color: #7c3aed !important; }
 `;
 document.head.appendChild(st);
+
+// 1. Detay penceresindeki kategori etiketini görselin içine tam hizala
+const detCatEl = document.getElementById("detCat");
+if (detCatEl) {
+  detCatEl.style.cssText = "position:absolute;top:12px;left:12px;background:rgba(15,15,26,0.85);backdrop-filter:blur(4px);padding:5px 10px;border-radius:6px;font-size:12px;font-weight:600;color:#e2e8f0;border:1px solid rgba(167,139,250,0.4);text-transform:uppercase;";
+}
+
+// 2. "Reklam Alanı" kutusunu şık duyuru / öne çıkanlar bandına çevir
+document.querySelectorAll("div, section, p").forEach(el => {
+  if (el.children.length === 0 && (el.textContent || "").includes("Reklam Alanı")) {
+    el.innerHTML = `<span style="color:#a78bfa;font-weight:600;">✦ YENİ:</span> Haftanın öne çıkan dijital kaynakları ve özel içerikleri güncellendi.`;
+    el.style.color = "#e2e8f0";
+    el.style.fontSize = "14px";
+    if (el.parentElement) {
+      el.parentElement.style.background = "linear-gradient(90deg, rgba(109,40,217,0.18), rgba(15,15,26,0.9), rgba(109,40,217,0.18))";
+      el.parentElement.style.borderColor = "rgba(167,139,250,0.35)";
+    }
+  }
+});
+
+// 3. Profesyonel alt bilgi (Footer) ekle
+if (!document.getElementById("siteFooter")) {
+  const ft = document.createElement("footer");
+  ft.id = "siteFooter";
+  ft.style.cssText = "text-align:center;padding:28px 16px;margin-top:32px;border-top:1px solid rgba(255,255,255,0.08);color:#64748b;font-size:13px;";
+  ft.innerHTML = `© 2026 <strong style="color:#cbd5e1;">BROKENSILENZE</strong> · Tüm hakları saklıdır.`;
+  document.body.appendChild(ft);
+}
