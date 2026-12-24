@@ -6,7 +6,7 @@ let items = [];
 let activeCat = "all";
 let searchTerm = "";
 
-const grid = document.getElementById("grid");
+const grid = document.getElementById("cardGrid");
 const authModal = document.getElementById("authModal");
 const adminModal = document.getElementById("adminModal");
 
