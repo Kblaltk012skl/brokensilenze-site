@@ -1,10 +1,14 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BROKENSILENZE — Dijital Ürün Vitrini & Kaynaklar</title>
+  <title>BROKENSILENZE — Dijital Ürün Vitrini & Yapay Zeka Kaynakları</title>
+  <meta name="description" content="İçerik üreticileri ve dijital girişimciler için seçilmiş satış ortaklığı ürünleri, yapay zeka araçları ve ücretsiz dijital kaynaklar." />
+  <meta property="og:title" content="BROKENSILENZE — Dijital Ürün & Fırsat Vitrini" />
+  <meta property="og:description" content="Doğrulanmış dijital ürünler, yapay zeka araçları ve ücretsiz başlangıç kaynakları tek adreste." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#7c3aed" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
@@ -391,14 +395,14 @@
 <body>
 
   <div class="announcement">
-    🚀 Yeni dijital ürünler, yapay zeka kaynakları ve doğrulanmış fırsatlar yayında!
+    🚀 Yeni dijital ürünler, yapay zeka araçları ve ücretsiz kaynaklar yayında!
   </div>
 
   <header>
     <div class="nav-inner">
       <a href="#" class="brand">BROKENSILENZE</a>
       <div class="search-wrap">
-        <input type="text" id="searchInput" placeholder="Ürün veya içerik ara..." />
+        <input type="text" id="searchInput" placeholder="Ürün veya araç ara..." />
       </div>
       <div class="nav-actions" id="navActions">
         <button class="btn btn-primary" onclick="openAuthModal('login')">Giriş Yap</button>
@@ -415,10 +419,9 @@
 
     <div class="filters" id="categoryFilters">
       <button class="chip active" data-cat="Tümü">Tümü</button>
-      <button class="chip" data-cat="Dijital Ürünler">Dijital Ürünler</button>
       <button class="chip" data-cat="Satış Ortaklığı">Satış Ortaklığı</button>
+      <button class="chip" data-cat="Yapay Zeka & Araçlar">Yapay Zeka & Araçlar</button>
       <button class="chip" data-cat="Ücretsiz Kaynaklar">Ücretsiz Kaynaklar</button>
-      <button class="chip" data-cat="VIP Üyelik">VIP Üyelik</button>
     </div>
 
     <div class="grid" id="productGrid">
@@ -457,15 +460,14 @@
         <input type="hidden" id="prodId" />
         <input type="text" id="prodTitle" class="form-input" placeholder="Ürün / İçerik başlığı" required />
         <select id="prodCategory" class="form-select">
-          <option value="Dijital Ürünler">Dijital Ürünler</option>
           <option value="Satış Ortaklığı">Satış Ortaklığı</option>
+          <option value="Yapay Zeka & Araçlar">Yapay Zeka & Araçlar</option>
           <option value="Ücretsiz Kaynaklar">Ücretsiz Kaynaklar</option>
-          <option value="VIP Üyelik">VIP Üyelik</option>
         </select>
         <input type="text" id="prodPrice" class="form-input" placeholder="Fiyat (Örn: $28.83 veya Ücretsiz)" required />
         <textarea id="prodDesc" class="form-textarea" placeholder="Kısa açıklama (isteğe bağlı)"></textarea>
         <input type="url" id="prodImage" class="form-input" placeholder="Görsel linki (https://...)" />
-        <input type="url" id="prodLink" class="form-input" placeholder="Satış / Affiliate linki (https://...)" />
+        <input type="url" id="prodLink" class="form-input" placeholder="Satış / Affiliate / Araç linki (https://...)" />
         <button type="submit" class="btn btn-primary btn-full" id="prodSubmitBtn">Vitrine Ekle</button>
       </form>
     </div>
@@ -490,7 +492,6 @@
   <div id="toast-container"></div>
 
   <script>
-    // ====== SUPABASE AYARLARI ======
     const SUPABASE_URL = 'https://ehsfymjggjljfjyooxqw.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_5IoCcN1RdeJ8I6mGQvvgyA_cih6-_x-';
     const ADMIN_EMAIL  = 'kubilayaltikarde6@gmail.com';
@@ -502,16 +503,14 @@
     let allProducts = [];
     let activeCategory = 'Tümü';
 
-    // Kategoriye özel otomatik modern kapak renkleri
     function getCoverStyle(product) {
       if (product.image_url && product.image_url.trim() !== '') {
         return `background-image: linear-gradient(to top, rgba(11,10,18,0.65), rgba(11,10,18,0.1)), url('${product.image_url}');`;
       }
       const map = {
         'Satış Ortaklığı': 'background: linear-gradient(135deg, #f97316, #a855f7, #06b6d4);',
-        'Dijital Ürünler': 'background: linear-gradient(135deg, #4f46e5, #7c3aed, #ec4899);',
-        'Ücretsiz Kaynaklar': 'background: linear-gradient(135deg, #059669, #0891b2, #3b82f6);',
-        'VIP Üyelik': 'background: linear-gradient(135deg, #d97706, #9333ea, #1e1b4b);'
+        'Yapay Zeka & Araçlar': 'background: linear-gradient(135deg, #4f46e5, #7c3aed, #ec4899);',
+        'Ücretsiz Kaynaklar': 'background: linear-gradient(135deg, #059669, #0891b2, #3b82f6);'
       };
       return map[product.category] || 'background: linear-gradient(135deg, #5b21b6, #2563eb);';
     }
@@ -528,7 +527,6 @@
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-    // Dışarı tıklayınca modal kapat
     document.querySelectorAll('.modal-backdrop').forEach(bd => {
       bd.addEventListener('click', (e) => {
         if (e.target === bd) bd.classList.remove('open');
@@ -554,7 +552,6 @@
       }
     }
 
-    // Auth İşlemleri
     function openAuthModal(mode) {
       authMode = mode;
       document.getElementById('authTitle').textContent = mode === 'login' ? 'Giriş Yap' : 'Kayıt Ol';
@@ -595,7 +592,6 @@
       showToast('Çıkış yapıldı.', 'info');
     }
 
-    // Ürünleri Supabase'den Çek
     async function loadProducts() {
       const grid = document.getElementById('productGrid');
       try {
@@ -651,7 +647,6 @@
       return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     }
 
-    // Detay Modalı
     function openDetail(id) {
       const p = allProducts.find(x => x.id === id);
       if (!p) return;
@@ -684,7 +679,6 @@
       });
     }
 
-    // Admin Ürün Ekle / Düzenle
     function openAddModal() {
       document.getElementById('adminModalTitle').textContent = 'Yeni Ürün Ekle';
       document.getElementById('prodSubmitBtn').textContent = 'Vitrine Ekle';
@@ -701,7 +695,7 @@
       document.getElementById('prodSubmitBtn').textContent = 'Değişiklikleri Kaydet';
       document.getElementById('prodId').value = p.id;
       document.getElementById('prodTitle').value = p.title || '';
-      document.getElementById('prodCategory').value = p.category || 'Dijital Ürünler';
+      document.getElementById('prodCategory').value = p.category || 'Satış Ortaklığı';
       document.getElementById('prodPrice').value = p.price || '';
       document.getElementById('prodDesc').value = p.description || '';
       document.getElementById('prodImage').value = p.image_url || '';
@@ -754,7 +748,6 @@
       }
     }
 
-    // Arama & Filtre Eventleri
     document.getElementById('searchInput').addEventListener('input', renderProducts);
     document.querySelectorAll('.chip').forEach(chip => {
       chip.addEventListener('click', () => {
@@ -765,7 +758,6 @@
       });
     });
 
-    // Başlangıç
     sb.auth.onAuthStateChange((_event, session) => {
       currentUser = session ? session.user : null;
       renderNav();
