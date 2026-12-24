@@ -106,3 +106,4 @@ body { background: #0a0a0f; color: #f1f1f7; min-height: 100vh; }
   .sidebar { flex-direction: row; flex-wrap: wrap; align-items: center; }
   .sidebar h3, .sidebar-ad { display: none; }
 }
+.badge{background:rgba(12,12,22,.85);border:1px solid #7c4dff;color:#e9d5ff;font-size:.7rem;text-transform:uppercase;padding:3px 8px;border-radius:6px;}
