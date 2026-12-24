@@ -1,5 +1,6 @@
 const SUPABASE_URL = "https://ehsfymjggjljfjyooxqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_5IoCcN1RdeJ8I6mGQvvgyA_cih6-_x-";
+const ADMIN_EMAIL = "kubilayaltikarde6@gmail.com";
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let items = [];
@@ -13,11 +14,18 @@ const adminModal = document.getElementById("adminModal");
 const openAuthBtn = document.getElementById("openAuthBtn");
 const openAdminBtn = document.getElementById("openAdminBtn");
 
+function isAdmin() {
+  return currentUser && (currentUser.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase();
+}
+
 async function checkUser() {
   const { data } = await sb.auth.getUser();
   currentUser = data?.user || null;
   if (openAuthBtn) {
     openAuthBtn.textContent = currentUser ? "Çıkış Yap" : "Giriş Yap";
+  }
+  if (openAdminBtn) {
+    openAdminBtn.style.display = isAdmin() ? "inline-flex" : "none";
   }
 }
 
@@ -39,7 +47,7 @@ function render() {
     return matchCat && matchSearch;
   });
   if (filtered.length === 0) {
-    grid.innerHTML = `<p style="color:#9ca3af;grid-column:1/-1;text-align:center;padding:24px;">Henüz ürün yok. Yönetim panelinden ekleyebilirsin.</p>`;
+    grid.innerHTML = `<p style="color:#9ca3af;grid-column:1/-1;text-align:center;padding:24px;">Henüz ürün yok.</p>`;
     return;
   }
   grid.innerHTML = filtered.map(it => `
@@ -61,12 +69,16 @@ window.openDetail = async function(id) {
   if (it.link && it.link !== "#") {
     const go = confirm(`${it.title}\nFiyat: ${it.price}\n\n${it.desc || ""}\n\nÜrüne/linke gitmek için 'Tamam'a bas.`);
     if (go) window.open(it.link, "_blank");
-  } else {
+  } else if (isAdmin()) {
     const del = confirm(`${it.title}\nFiyat: ${it.price}\n\n${it.desc || ""}\n\n(Bu ürünü vitrinden kaldırmak için 'Tamam'a, kapatmak için 'İptal'e bas)`);
     if (del) {
-      await sb.from("items").delete().eq("id", id);
+      const { error } = await sb.from("items").delete().eq("id", id);
+      if (error) { alert("Hata: " + error.message); return; }
+      alert("Ürün kaldırıldı.");
       loadItems();
     }
+  } else {
+    alert(`${it.title}\nFiyat: ${it.price || "Ücretsiz"}\n${it.desc || ""}`);
   }
 };
 
@@ -94,7 +106,11 @@ openAuthBtn?.addEventListener("click", async () => {
   }
 });
 
-openAdminBtn?.addEventListener("click", () => { if (adminModal) adminModal.style.display = "flex"; });
+openAdminBtn?.addEventListener("click", () => {
+  if (!isAdmin()) { alert("Bu alan sadece site yöneticisine özel."); return; }
+  if (adminModal) adminModal.style.display = "flex";
+});
+
 document.getElementById("closeAuth")?.addEventListener("click", () => { if (authModal) authModal.style.display = "none"; });
 document.getElementById("closeAdmin")?.addEventListener("click", () => { if (adminModal) adminModal.style.display = "none"; });
 
@@ -116,21 +132,23 @@ document.getElementById("realSignupBtn")?.addEventListener("click", async () => 
   if (password.length < 6) { alert("Şifre en az 6 karakter olmalı."); return; }
   const { error } = await sb.auth.signUp({ email, password });
   if (error) { alert("Kayıt hatası: " + error.message); return; }
-  alert("Kayıt oluşturuldu! E-postanı onaylaman gerekebilir veya doğrudan giriş yapabilirsin.");
+  alert("Kayıt oluşturuldu! Giriş yapabilirsin.");
   if (authModal) authModal.style.display = "none";
   await checkUser();
 });
 
 document.getElementById("addItemBtn")?.addEventListener("click", async () => {
+  if (!isAdmin()) { alert("Yetkisiz işlem."); return; }
   const title = document.getElementById("newTitle").value.trim();
   const cat = document.getElementById("newCategory").value;
   const price = document.getElementById("newPrice").value.trim() || "Ücretsiz";
   const desc = document.getElementById("newDesc")?.value.trim() || "Yeni eklenen vitrin içeriği.";
   const img = document.getElementById("newImg")?.value.trim() || "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&q=80";
   const link = document.getElementById("newLink")?.value.trim() || "#";
-  if (!title) return;
+  if (!title) { alert("Ürün başlığı girin."); return; }
   const { error } = await sb.from("items").insert([{ title, cat, price, desc, img, link }]);
   if (error) { alert("Hata: " + error.message); return; }
+  alert("Ürün vitrine eklendi!");
   document.getElementById("newTitle").value = "";
   document.getElementById("newPrice").value = "";
   if (document.getElementById("newDesc")) document.getElementById("newDesc").value = "";
