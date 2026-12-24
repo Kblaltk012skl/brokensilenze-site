@@ -12,7 +12,7 @@ const adminModal = document.getElementById("adminModal");
 
 async function loadItems() {
   const { data, error } = await sb.from("items").select("*").order("created_at", { ascending: false });
-  if (error) { console.error(error); return; }
+  if (error) { if (grid) grid.innerHTML = "<p style=color:#f87171;padding:20px>Hata: " + error.message + "</p>"; return; }
   items = data || [];
   render();
 }
