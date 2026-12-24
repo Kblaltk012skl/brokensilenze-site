@@ -5,10 +5,21 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let items = [];
 let activeCat = "all";
 let searchTerm = "";
+let currentUser = null;
 
 const grid = document.getElementById("cardGrid");
 const authModal = document.getElementById("authModal");
 const adminModal = document.getElementById("adminModal");
+const openAuthBtn = document.getElementById("openAuthBtn");
+const openAdminBtn = document.getElementById("openAdminBtn");
+
+async function checkUser() {
+  const { data } = await sb.auth.getUser();
+  currentUser = data?.user || null;
+  if (openAuthBtn) {
+    openAuthBtn.textContent = currentUser ? "Çıkış Yap" : "Giriş Yap";
+  }
+}
 
 async function loadItems() {
   const { data, error } = await sb.from("items").select("*").order("created_at", { ascending: false });
@@ -73,13 +84,41 @@ if (searchInput) {
   searchInput.oninput = e => { searchTerm = e.target.value.toLowerCase(); render(); };
 }
 
-document.getElementById("openAuthBtn")?.addEventListener("click", () => { if (authModal) authModal.style.display = "flex"; });
-document.getElementById("openAdminBtn")?.addEventListener("click", () => { if (adminModal) adminModal.style.display = "flex"; });
+openAuthBtn?.addEventListener("click", async () => {
+  if (currentUser) {
+    await sb.auth.signOut();
+    alert("Çıkış yapıldı.");
+    await checkUser();
+  } else {
+    if (authModal) authModal.style.display = "flex";
+  }
+});
+
+openAdminBtn?.addEventListener("click", () => { if (adminModal) adminModal.style.display = "flex"; });
 document.getElementById("closeAuth")?.addEventListener("click", () => { if (authModal) authModal.style.display = "none"; });
 document.getElementById("closeAdmin")?.addEventListener("click", () => { if (adminModal) adminModal.style.display = "none"; });
-document.getElementById("fakeLoginBtn")?.addEventListener("click", () => {
+
+document.getElementById("realLoginBtn")?.addEventListener("click", async () => {
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPass").value;
+  if (!email || !password) { alert("E-posta ve şifre girin."); return; }
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) { alert("Giriş hatası: " + error.message); return; }
   alert("Giriş başarılı!");
   if (authModal) authModal.style.display = "none";
+  await checkUser();
+});
+
+document.getElementById("realSignupBtn")?.addEventListener("click", async () => {
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPass").value;
+  if (!email || !password) { alert("E-posta ve şifre girin."); return; }
+  if (password.length < 6) { alert("Şifre en az 6 karakter olmalı."); return; }
+  const { error } = await sb.auth.signUp({ email, password });
+  if (error) { alert("Kayıt hatası: " + error.message); return; }
+  alert("Kayıt oluşturuldu! E-postanı onaylaman gerekebilir veya doğrudan giriş yapabilirsin.");
+  if (authModal) authModal.style.display = "none";
+  await checkUser();
 });
 
 document.getElementById("addItemBtn")?.addEventListener("click", async () => {
@@ -101,4 +140,5 @@ document.getElementById("addItemBtn")?.addEventListener("click", async () => {
   loadItems();
 });
 
+checkUser();
 loadItems();
