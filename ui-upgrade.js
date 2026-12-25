@@ -658,3 +658,30 @@ if (!document.getElementById("siteFooter")) {
   }
   setTimeout(hideOld, 200);
 })();
+
+(() => {
+  if (window.__BS_HIDE_DUP_BRAND__) return;
+  window.__BS_HIDE_DUP_BRAND__ = true;
+
+  const clean = () => {
+    const header = document.querySelector("header");
+    document.querySelectorAll("body *").forEach((el) => {
+      if (header && header.contains(el)) return;
+      if (el.children.length === 0 && el.textContent.trim() === "BROKENSILENZE") {
+        const parent = el.parentElement;
+        if (parent && parent.children.length <= 2 && !parent.classList.contains("bs-topbar-strip")) {
+          parent.style.display = "none";
+        } else {
+          el.style.display = "none";
+        }
+      }
+    });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", clean, { once: true });
+  } else {
+    clean();
+  }
+  setTimeout(clean, 200);
+})();
