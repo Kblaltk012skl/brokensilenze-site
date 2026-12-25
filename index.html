@@ -699,7 +699,7 @@
     }
 
     function openDetail(id) {
-      const p = allProducts.find(x => x.id === id);
+      const p = allProducts.find(x => String(x.id) === String(id));
       if (!p) return;
 
       document.getElementById('detailCover').setAttribute('style', getCoverStyle(p));
@@ -739,7 +739,7 @@
     }
 
     function openEditModal(id) {
-      const p = allProducts.find(x => x.id === id);
+      const p = allProducts.find(x => String(x.id) === String(id));
       if (!p) return;
       closeModal('detailModal');
       document.getElementById('adminModalTitle').textContent = 'Ürünü Düzenle';
@@ -823,6 +823,6 @@
     })();
   </script>
 <script src="./ui-upgrade.js?v=12" defer></script>
-  <script src="./portal-v13.js?v=18" defer></script>
+  <script src="./portal-v13.js?v=19" defer></script>
 </body>
 </html>
