@@ -742,3 +742,47 @@
     setTimeout(decorateCards, 300);
   }
 })();
+
+(() => {
+  const s = document.createElement("style");
+  s.textContent = `
+    html, body {
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      height: auto !important;
+      min-height: 100vh !important;
+      padding-bottom: 96px !important;
+    }
+    main, section.hero, #categoryFilters, #productGrid, .v13-trust {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      position: relative !important;
+      z-index: 20 !important;
+    }
+    #categoryFilters {
+      display: flex !important;
+    }
+    #productGrid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 10px !important;
+    }
+    @media (min-width: 769px) {
+      #productGrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      }
+    }
+  `;
+  document.head.appendChild(s);
+
+  const ensureVisible = () => {
+    const deal = document.getElementById("v13DealBox");
+    const main = document.querySelector("main");
+    if (deal && main && deal.parentElement && deal.parentElement.nextElementSibling !== main) {
+      deal.parentElement.insertAdjacentElement("afterend", main);
+    }
+  };
+  setTimeout(ensureVisible, 150);
+  setTimeout(ensureVisible, 600);
+})();
