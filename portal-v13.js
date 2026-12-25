@@ -828,12 +828,5 @@
   `;
   document.head.appendChild(s);
 
-  // Eğer tıklama yine de modalı açmazsa doğrudan link/buton tetiklemesini destekle
-  document.addEventListener("click", (e) => {
-    const card = e.target.closest("#productGrid .card");
-    if (!card) return;
-    if (e.target.closest("a, button")) return;
-    const action = card.querySelector(".card-cta, a[href], button");
-    if (action && action !== e.target) action.click();
-  }, true);
+  
 })();
