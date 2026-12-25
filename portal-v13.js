@@ -519,6 +519,33 @@
       color: #e879f9;
       font-weight: 700;
     }
+
+    .v13-header {
+      gap: 8px !important;
+      padding: 10px 12px !important;
+    }
+    .v13-brand-text strong {
+      font-size: 14px !important;
+    }
+    .v13-brand-text small {
+      display: none !important;
+    }
+    .v13-icon-btn {
+      width: 32px !important;
+      height: 32px !important;
+      font-size: 14px !important;
+    }
+    .v13-shell, main, #productGrid {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      position: relative !important;
+      z-index: 10 !important;
+    }
+    #productGrid {
+      display: grid !important;
+    }
+
   `;
   document.head.appendChild(style);
 
@@ -593,7 +620,7 @@
       </div>
     </div>
   `;
-  main.parentNode.insertBefore(shell, main);
+  header.insertAdjacentElement('afterend', shell);
 
   // Alt güven şeridi (7/24 destek olmadan)
   const trust = document.createElement("div");
