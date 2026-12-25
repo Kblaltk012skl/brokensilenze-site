@@ -524,3 +524,21 @@ if (!document.getElementById("siteFooter")) {
   }, true);
   setTimeout(syncCards, 200);
 })();
+
+(() => {
+  if (window.__BS_HERO_COMPACT__) return;
+  window.__BS_HERO_COMPACT__ = true;
+  const s = document.createElement("style");
+  s.id = "bs-hero-compact";
+  s.textContent = `
+    @media (max-width: 768px) {
+      section.hero .auth-box,
+      section.hero .hero-card,
+      section.hero form,
+      section.hero [class*="auth"] {
+        display: none !important;
+      }
+    }
+  `;
+  document.head.appendChild(s);
+})();
