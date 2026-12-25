@@ -586,3 +586,50 @@ if (!document.getElementById("siteFooter")) {
   }, true);
   setTimeout(syncChips, 250);
 })();
+
+(() => {
+  if (window.__BS_DEDUP_HEADER__) return;
+  window.__BS_DEDUP_HEADER__ = true;
+
+  const style = document.createElement("style");
+  style.id = "bs-dedup-header";
+  style.textContent = `
+    .lang-switch {
+      display: inline-flex !important;
+      margin-left: auto !important;
+      margin-bottom: 0 !important;
+    }
+    .bs-topbar-strip {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+  `;
+  document.head.appendChild(style);
+
+  const dedup = () => {
+    const header = document.querySelector("header");
+    if (!header) return;
+    const brands = Array.from(document.querySelectorAll("header .brand, .brand"));
+    if (brands.length > 1) {
+      brands.slice(1).forEach((el) => {
+        const box = el.closest("section, .card, .auth-card, .hero-card, div");
+        if (box && !header.contains(box) && box.textContent.includes("Kayıt Ol")) {
+          box.style.display = "none";
+        }
+      });
+    }
+    const sw = document.querySelector(".lang-switch");
+    const navInner = document.querySelector("header .nav-inner");
+    if (sw && navInner && sw.parentElement !== navInner) {
+      navInner.appendChild(sw);
+    }
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", dedup, { once: true });
+  } else {
+    dedup();
+  }
+  setTimeout(dedup, 300);
+})();
