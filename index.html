@@ -523,6 +523,45 @@
   }
 </style>
 
+
+<style id="bs-modal-lock">
+  /* Modal açıkken arka planın kaymasını tamamen kilitle */
+  html:has(.modal-backdrop.open),
+  body:has(.modal-backdrop.open) {
+    overflow: hidden !important;
+    touch-action: none !important;
+    overscroll-behavior: none !important;
+  }
+
+  /* Modal arka planını ekrana tam sabitle (mobil adres çubuğu uyumlu) */
+  .modal-backdrop {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    padding: 16px !important;
+    display: none;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+    overscroll-behavior: contain !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .modal-backdrop.open {
+    display: flex !important;
+  }
+
+  /* Kartın kendisi tam ortada sabit dursun, içeriği uzarsa sadece içi kaysın */
+  .modal-backdrop .modal {
+    position: relative !important;
+    margin: auto !important;
+    max-height: calc(100dvh - 32px) !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    touch-action: pan-y !important;
+  }
+</style>
+
 </head>
 <body>
   <!-- Üst Menü -->
