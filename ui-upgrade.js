@@ -248,3 +248,65 @@ if (!document.getElementById("siteFooter")) {
     mountPortalExtras();
   }
 })();
+
+(() => {
+  if (window.__BS_MOBILE_POLISH__) return;
+  window.__BS_MOBILE_POLISH__ = true;
+
+  const style = document.createElement("style");
+  style.textContent = `
+    .lang-switch { display:inline-flex; gap:4px; padding:3px; border-radius:999px; background:rgba(255,255,255,.08); border:1px solid rgba(167,139,250,.35); margin-bottom:10px; }
+    .lang-switch button { border:0; background:transparent; color:#e2e8f0; padding:5px 12px; border-radius:999px; font-weight:700; font-size:12px; cursor:pointer; }
+    .lang-switch button.is-active { background:#7c3aed; color:#fff; }
+    @media (max-width:640px) {
+      .bs-topbar-strip { font-size:11px !important; padding:6px 12px !important; }
+      .bs-deal-bar { padding:12px !important; }
+    }
+  `;
+  document.head.appendChild(style);
+
+  const TEXT_MAP_EN = {
+    "Ürün veya içerik ara...": "Search products or content...",
+    "Ürün veya araç ara...": "Search products or tools...",
+    "Giriş Yap": "Sign In",
+    "Kayıt Ol": "Sign Up",
+    "Yeni dijital ürünler, yapay zeka araçları ve ücretsiz kaynaklar yayında!": "New digital products, AI tools, and free resources are live!",
+    "Dijital Ürün & Fırsat Vitrini": "Digital Product & Deal Showcase",
+    "İçerik üreticileri, girişimciler ve dijital dünyada büyümek isteyenler için seçilmiş kaynaklar.": "Curated resources for creators, builders, and digital entrepreneurs.",
+    "Tümü": "All",
+    "Satış Ortaklığı": "Affiliate",
+    "Yapay Zeka & Araçlar": "AI & Tools",
+    "Ücretsiz Kaynaklar": "Free Resources"
+  };
+
+  const mapTR = Object.fromEntries(Object.entries(TEXT_MAP_EN).map(([tr, en]) => [en, tr]));
+
+  function translatePage(lang) {
+    const dict = lang === "en" ? TEXT_MAP_EN : mapTR;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      const v = node.nodeValue && node.nodeValue.trim();
+      if (v && dict[v]) node.nodeValue = node.nodeValue.replace(v, dict[v]);
+    }
+    document.querySelectorAll("input[placeholder]").forEach((inp) => {
+      const ph = inp.placeholder.trim();
+      if (dict[ph]) inp.placeholder = dict[ph];
+    });
+  }
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".lang-switch button[data-lang]");
+    if (!btn) return;
+    setTimeout(() => translatePage(btn.dataset.lang === "en" ? "en" : "tr"), 0);
+  });
+
+  const initial = new URLSearchParams(location.search).get("lang") || localStorage.getItem("bs_lang") || "tr";
+  if (initial === "en") {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", () => translatePage("en"));
+    } else {
+      translatePage("en");
+    }
+  }
+})();
