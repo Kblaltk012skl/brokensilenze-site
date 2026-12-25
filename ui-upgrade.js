@@ -470,3 +470,57 @@ if (!document.getElementById("siteFooter")) {
   `;
   document.head.appendChild(style);
 })();
+
+(() => {
+  if (window.__BS_PRODUCT_GRID_FINAL__) return;
+  window.__BS_PRODUCT_GRID_FINAL__ = true;
+
+  const style = document.createElement("style");
+  style.id = "bs-product-grid-final";
+  style.textContent = `
+    #productGrid, .grid {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 16px !important;
+      align-items: stretch !important;
+    }
+    #productGrid .card, .grid .card {
+      display: flex !important;
+      flex-direction: column !important;
+      height: 100% !important;
+    }
+    #productGrid .card-body, .grid .card-body {
+      flex: 1 1 auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    #productGrid .card-footer, .grid .card-footer {
+      margin-top: auto !important;
+    }
+    @media (max-width: 960px) {
+      #productGrid, .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    }
+    @media (max-width: 600px) {
+      #productGrid, .grid { grid-template-columns: 1fr !important; }
+    }
+  `;
+  document.head.appendChild(style);
+
+  const syncCards = () => {
+    const isEn = document.documentElement.lang === "en";
+    document.querySelectorAll(".card-cta").forEach((el) => {
+      const txt = el.textContent.trim();
+      if (isEn && txt.startsWith("İncele")) el.textContent = txt.replace("İncele", "Inspect");
+      if (!isEn && txt.startsWith("Inspect")) el.textContent = txt.replace("Inspect", "İncele");
+    });
+  };
+
+  const grid = document.getElementById("productGrid");
+  if (grid) {
+    new MutationObserver(syncCards).observe(grid, { childList: true, subtree: true });
+  }
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".lang-switch button[data-lang]")) setTimeout(syncCards, 0);
+  }, true);
+  setTimeout(syncCards, 200);
+})();
