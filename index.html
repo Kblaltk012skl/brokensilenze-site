@@ -436,6 +436,39 @@
       .card-desc { display: none; }
     }
   </style>
+
+<style id="bs-modal-center-fix">
+  /* Modal açıkken arka planın kaymasını kilitle (donma yapmadan) */
+  body:has(.modal-backdrop.open) {
+    overflow: hidden !important;
+  }
+
+  /* Modal arka planını ekranın tam ortasında sabitle */
+  .modal-backdrop {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    padding: 16px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+    overscroll-behavior: contain !important;
+  }
+
+  /* Kart içeriği ekranın tam ortasında sabit dursun */
+  .modal-backdrop .modal {
+    position: relative !important;
+    margin: 0 auto !important;
+    max-height: calc(100dvh - 32px) !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+  }
+</style>
+
 </head>
 <body>
   <!-- Üst Menü -->
