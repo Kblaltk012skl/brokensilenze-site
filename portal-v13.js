@@ -830,3 +830,32 @@
 
   
 })();
+
+(() => {
+  const s = document.createElement("style");
+  s.id = "bs-v18-modal-fix";
+  s.textContent = `
+    .modal-backdrop {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 9999 !important;
+      pointer-events: auto !important;
+    }
+    .modal-backdrop.open {
+      display: flex !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+    }
+    .modal-backdrop .modal {
+      position: relative !important;
+      z-index: 10000 !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+    .v13-badge-left, .v13-badge-right, .v13-rating {
+      pointer-events: none !important;
+    }
+  `;
+  document.head.appendChild(s);
+})();
