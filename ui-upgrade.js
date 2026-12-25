@@ -155,3 +155,96 @@ if (!document.getElementById("siteFooter")) {
     applyLang(initial);
   }
 })();
+
+(() => {
+  if (window.__BS_PORTAL_UI__) return;
+  window.__BS_PORTAL_UI__ = true;
+
+  const PORTAL_I18N = {
+    tr: {
+      live: "Sistem Aktif",
+      promo: "Fırsatları Yakala, Dijital Setini Kur",
+      ctaPrimary: "Hemen Keşfet",
+      ctaSecondary: "Kaynakları Gör",
+      dealTitle: "Günün Fırsatı",
+      hours: "Saat",
+      mins: "Dakika",
+      secs: "Saniye"
+    },
+    en: {
+      live: "System Online",
+      promo: "Catch Deals, Build Your Digital Stack",
+      ctaPrimary: "Explore Now",
+      ctaSecondary: "View Resources",
+      dealTitle: "Deal of the Day",
+      hours: "Hours",
+      mins: "Mins",
+      secs: "Secs"
+    }
+  };
+
+  function startCountdown(el) {
+    const endKey = "bs_deal_end_v1";
+    let end = Number(localStorage.getItem(endKey) || 0);
+    const now = Date.now();
+    if (!end || end <= now) {
+      end = now + (7 * 3600 + 48 * 60 + 22) * 1000;
+      localStorage.setItem(endKey, String(end));
+    }
+    const tick = () => {
+      const diff = Math.max(0, end - Date.now());
+      const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
+      const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+      const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+      const set = (k, v) => { const n = el.querySelector(`[data-cd="${k}"]`); if (n) n.textContent = v; };
+      set("h", h); set("m", m); set("s", s);
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  function mountPortalExtras() {
+    if (!document.querySelector(".bs-topbar-strip")) {
+      const strip = document.createElement("div");
+      strip.className = "bs-topbar-strip";
+      strip.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 16px;font-size:12px;background:rgba(15,10,30,.92);border-bottom:1px solid rgba(124,58,237,.35);color:#e9d5ff;flex-wrap:wrap;";
+      strip.innerHTML = `<span data-bs-t="live">Sistem Aktif</span><span data-bs-t="promo">Fırsatları Yakala, Dijital Setini Kur</span>`;
+      document.body.prepend(strip);
+    }
+
+    const main = document.querySelector("main");
+    if (main && !document.querySelector(".bs-deal-bar")) {
+      const bar = document.createElement("section");
+      bar.className = "bs-deal-bar";
+      bar.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 20px;padding:14px 18px;border-radius:14px;background:linear-gradient(90deg,rgba(91,33,182,.35),rgba(124,58,237,.18));border:1px solid rgba(167,139,250,.35);flex-wrap:wrap;";
+      bar.innerHTML = `
+        <strong data-bs-t="dealTitle" style="color:#fff;">Günün Fırsatı</strong>
+        <div style="display:flex;gap:8px;font-variant-numeric:tabular-nums;">
+          <span style="padding:6px 10px;border-radius:8px;background:#1e1038;color:#fff;"><b data-cd="h">07</b> <small data-bs-t="hours">Saat</small></span>
+          <span style="padding:6px 10px;border-radius:8px;background:#1e1038;color:#fff;"><b data-cd="m">48</b> <small data-bs-t="mins">Dakika</small></span>
+          <span style="padding:6px 10px;border-radius:8px;background:#1e1038;color:#fff;"><b data-cd="s">22</b> <small data-bs-t="secs">Saniye</small></span>
+        </div>`;
+      main.prepend(bar);
+      startCountdown(bar);
+    }
+
+    const syncLang = () => {
+      const lang = document.documentElement.lang === "en" ? "en" : "tr";
+      const dict = PORTAL_I18N[lang];
+      document.querySelectorAll("[data-bs-t]").forEach((el) => {
+        const k = el.getAttribute("data-bs-t");
+        if (dict[k]) el.textContent = dict[k];
+      });
+    };
+    syncLang();
+    document.addEventListener("click", (e) => {
+      if (e.target.closest(".lang-switch button[data-lang]")) setTimeout(syncLang, 0);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountPortalExtras);
+  } else {
+    mountPortalExtras();
+  }
+})();
