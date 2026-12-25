@@ -310,3 +310,99 @@ if (!document.getElementById("siteFooter")) {
     }
   }
 })();
+
+(() => {
+  window.__BS_FORCE_LANG__ = function(next) {
+    const lang = next === "en" ? "en" : "tr";
+    try { localStorage.setItem("bs_lang", lang); } catch (_) {}
+    document.documentElement.lang = lang;
+
+    const url = new URL(location.href);
+    if (lang === "en") url.searchParams.set("lang", "en");
+    else url.searchParams.delete("lang");
+    history.replaceState(null, "", url.toString());
+
+    document.querySelectorAll(".lang-switch button[data-lang]").forEach((btn) => {
+      const active = btn.dataset.lang === lang;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    const dict = lang === "en" ? {
+      "BROKENSILENZE – Dijital Ürün Vitrini & Yapay Zeka Kaynakları": "BROKENSILENZE – Digital Product Showcase & AI Resources",
+      "Ürün veya içerik ara...": "Search products or content...",
+      "Ürün veya araç ara...": "Search products or tools...",
+      "Giriş Yap": "Sign In",
+      "Kayıt Ol": "Sign Up",
+      "Yeni dijital ürünler, yapay zeka araçları ve ücretsiz kaynaklar yayında!": "New digital products, AI tools, and free resources are live!",
+      "Dijital Ürün & Fırsat Vitrini": "Digital Product & Deal Showcase",
+      "İçerik üreticileri, girişimciler ve dijital dünyada büyümek isteyenler için seçilmiş kaynaklar.": "Curated resources for creators, builders, and digital entrepreneurs.",
+      "Tümü": "All",
+      "Satış Ortaklığı": "Affiliate",
+      "Yapay Zeka & Araçlar": "AI & Tools",
+      "Ücretsiz Kaynaklar": "Free Resources",
+      "Sistem Aktif": "System Online",
+      "Fırsatları Yakala, Dijital Setini Kur": "Catch Deals, Build Your Digital Stack",
+      "Günün Fırsatı": "Deal of the Day",
+      "Saat": "Hours",
+      "Dakika": "Mins",
+      "Saniye": "Secs"
+    } : {
+      "BROKENSILENZE – Digital Product Showcase & AI Resources": "BROKENSILENZE – Dijital Ürün Vitrini & Yapay Zeka Kaynakları",
+      "Search products or content...": "Ürün veya içerik ara...",
+      "Search products or tools...": "Ürün veya araç ara...",
+      "Sign In": "Giriş Yap",
+      "Sign Up": "Kayıt Ol",
+      "New digital products, AI tools, and free resources are live!": "Yeni dijital ürünler, yapay zeka araçları ve ücretsiz kaynaklar yayında!",
+      "Digital Product & Deal Showcase": "Dijital Ürün & Fırsat Vitrini",
+      "Curated resources for creators, builders, and digital entrepreneurs.": "İçerik üreticileri, girişimciler ve dijital dünyada büyümek isteyenler için seçilmiş kaynaklar.",
+      "All": "Tümü",
+      "Affiliate": "Satış Ortaklığı",
+      "AI & Tools": "Yapay Zeka & Araçlar",
+      "Free Resources": "Ücretsiz Kaynaklar",
+      "System Online": "Sistem Aktif",
+      "Catch Deals, Build Your Digital Stack": "Fırsatları Yakala, Dijital Setini Kur",
+      "Deal of the Day": "Günün Fırsatı",
+      "Hours": "Saat",
+      "Mins": "Dakika",
+      "Secs": "Saniye"
+    };
+
+    if (dict[document.title]) document.title = dict[document.title];
+
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = walker.nextNode())) {
+      const raw = n.nodeValue;
+      if (!raw) continue;
+      const trimmed = raw.trim();
+      if (trimmed && dict[trimmed]) n.nodeValue = raw.replace(trimmed, dict[trimmed]);
+    }
+
+    document.querySelectorAll("input[placeholder]").forEach((inp) => {
+      const ph = inp.placeholder.trim();
+      if (dict[ph]) inp.placeholder = dict[ph];
+    });
+  };
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".lang-switch button[data-lang], [data-lang].lang-btn");
+    if (!btn) return;
+    e.preventDefault();
+    window.__BS_FORCE_LANG__(btn.dataset.lang);
+  }, true);
+
+  const boot = () => {
+    const q = new URLSearchParams(location.search).get("lang");
+    let saved = "tr";
+    try { saved = localStorage.getItem("bs_lang") || "tr"; } catch (_) {}
+    const initial = (q || saved) === "en" ? "en" : "tr";
+    window.__BS_FORCE_LANG__(initial);
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot, { once: true });
+  } else {
+    boot();
+  }
+})();
