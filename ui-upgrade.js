@@ -406,3 +406,67 @@ if (!document.getElementById("siteFooter")) {
     boot();
   }
 })();
+
+(() => {
+  if (window.__BS_3X2_GRID__) return;
+  window.__BS_3X2_GRID__ = true;
+
+  const style = document.createElement("style");
+  style.id = "bs-portal-3x2-style";
+  style.textContent = `
+    /* Beyaz kalan ilk arama kutusunu karanlik temaya cek */
+    header input[type="search"],
+    header input[type="text"],
+    .topbar input[type="search"],
+    .topbar input[type="text"],
+    input[placeholder*="ara"] {
+      background: rgba(24, 14, 48, 0.92) !important;
+      color: #f3e8ff !important;
+      border: 1px solid rgba(167, 139, 250, 0.45) !important;
+      border-radius: 10px !important;
+      padding: 8px 12px !important;
+    }
+
+    /* Tekrarlanan ust giris/arama kutusunu mobilde sikistir */
+    @media (max-width: 768px) {
+      .hero-auth-card,
+      .auth-card,
+      .quick-auth {
+        display: none !important;
+      }
+    }
+
+    /* Kategori ve vitrin kartlari: masaustunde 3x2, tablette 2, mobilde 1 */
+    .cards-grid,
+    .category-grid,
+    .portal-grid,
+    .grid-3x2,
+    main .grid {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 16px !important;
+      align-items: stretch !important;
+    }
+
+    @media (max-width: 960px) {
+      .cards-grid,
+      .category-grid,
+      .portal-grid,
+      .grid-3x2,
+      main .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .cards-grid,
+      .category-grid,
+      .portal-grid,
+      .grid-3x2,
+      main .grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+  `;
+  document.head.appendChild(style);
+})();
