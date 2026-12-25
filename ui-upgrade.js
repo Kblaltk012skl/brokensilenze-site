@@ -542,3 +542,47 @@ if (!document.getElementById("siteFooter")) {
   `;
   document.head.appendChild(s);
 })();
+
+(() => {
+  if (window.__BS_HEADER_CLEAN__) return;
+  window.__BS_HEADER_CLEAN__ = true;
+
+  const s = document.createElement("style");
+  s.id = "bs-header-clean";
+  s.textContent = `
+    #openAuthBtn, #openAdminBtn { display: none !important; }
+    header .nav-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header .search-wrap { flex: 1 1 240px; }
+    header .nav-actions { display: flex; gap: 8px; align-items: center; }
+    #categoryFilters { display: flex; flex-wrap: wrap; gap: 8px; }
+  `;
+  document.head.appendChild(s);
+
+  const chipMap = {
+    "Tümü": "All",
+    "Satış Ortaklığı": "Affiliate",
+    "Yapay Zeka & Araçlar": "AI & Tools",
+    "Ücretsiz Kaynaklar": "Free Resources"
+  };
+  const revChip = Object.fromEntries(Object.entries(chipMap).map(([k, v]) => [v, k]));
+
+  const syncChips = () => {
+    const isEn = document.documentElement.lang === "en";
+    document.querySelectorAll("#categoryFilters .chip").forEach((btn) => {
+      const t = btn.textContent.trim();
+      if (isEn && chipMap[t]) btn.textContent = chipMap[t];
+      if (!isEn && revChip[t]) btn.textContent = revChip[t];
+    });
+  };
+
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".lang-switch button[data-lang]")) setTimeout(syncChips, 0);
+  }, true);
+  setTimeout(syncChips, 250);
+})();
