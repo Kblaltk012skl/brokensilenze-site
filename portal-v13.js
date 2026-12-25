@@ -786,3 +786,54 @@
   setTimeout(ensureVisible, 150);
   setTimeout(ensureVisible, 600);
 })();
+
+(() => {
+  const s = document.createElement("style");
+  s.id = "bs-v16-click-fix";
+  s.textContent = `
+    /* Rozetler tıklamayı engellemesin */
+    .v13-badge-left, .v13-badge-right {
+      pointer-events: none !important;
+    }
+
+    /* Kart ve butonlar her zaman tıklanabilir olsun */
+    #productGrid .card, #productGrid .card-cta, #productGrid a, #productGrid button {
+      pointer-events: auto !important;
+      cursor: pointer !important;
+    }
+
+    /* Modallar her zaman en üstte açılsın */
+    .modal, .modal-backdrop, [id*="Modal"], [id*="modal"] {
+      z-index: 200 !important;
+    }
+
+    /* Kart alt satır taşmasını düzelt: üstte puan, altta fiyat + İncele */
+    #productGrid .card-footer {
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 6px !important;
+      padding: 8px 10px 10px !important;
+    }
+    .v13-rating {
+      flex: 0 0 100% !important;
+      font-size: 11px !important;
+      margin-bottom: 2px !important;
+    }
+    #productGrid .card-cta {
+      padding: 5px 10px !important;
+      font-size: 11px !important;
+      flex-shrink: 0 !important;
+    }
+  `;
+  document.head.appendChild(s);
+
+  // Eğer tıklama yine de modalı açmazsa doğrudan link/buton tetiklemesini destekle
+  document.addEventListener("click", (e) => {
+    const card = e.target.closest("#productGrid .card");
+    if (!card) return;
+    if (e.target.closest("a, button")) return;
+    const action = card.querySelector(".card-cta, a[href], button");
+    if (action && action !== e.target) action.click();
+  }, true);
+})();
