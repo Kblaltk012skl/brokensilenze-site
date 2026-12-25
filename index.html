@@ -834,62 +834,70 @@
     })();
   </script>
 <script src="./ui-upgrade.js?v=12" defer></script>
-  <script src="./portal-v13.js?v=22" defer></script>
+  <script src="./portal-v13.js?v=23" defer></script>
 
 <script>
-document.addEventListener('click', function(e) {
-  const card = e.target.closest('.card');
-  if (!card) return;
-  const oc = card.getAttribute('onclick') || '';
-  const m = oc.match(/openDetail\('([^']+)'\)/);
-  if (!m) {
-    alert('Kart onclick okunamadi: ' + oc);
-    return;
-  }
-  e.preventDefault();
-  e.stopPropagation();
+(function() {
+  function bsOpenCard(e) {
+    const card = e.target.closest('.card, #productGrid article');
+    if (!card) return;
+    const oc = card.getAttribute('onclick') || '';
+    const m = oc.match(/openDetail\('([^']+)'\)/);
+    if (!m) return;
+    e.preventDefault();
+    e.stopPropagation();
 
-  const id = m[1];
-  const prod = (typeof allProducts !== 'undefined')
-    ? allProducts.find(x => String(x.id) === String(id))
-    : null;
+    const id = m[1];
+    const prod = (typeof allProducts !== 'undefined')
+      ? allProducts.find(x => String(x.id) === String(id))
+      : null;
 
-  if (!prod) {
-    alert('Urun bulunamadi! id=' + id + ' | allProducts sayisi=' + (typeof allProducts !== 'undefined' ? allProducts.length : 'yok'));
-    return;
-  }
-
-  // Modalı zorla doldur ve aç
-  const dm = document.getElementById('detailModal');
-  if (!dm) {
-    alert('detailModal elementi bulunamadi!');
-    return;
-  }
-  const titleEl = document.getElementById('detailTitle');
-  const priceEl = document.getElementById('detailPrice');
-  const descEl  = document.getElementById('detailDesc');
-  const badgeEl = document.getElementById('detailBadge');
-  const coverEl = document.getElementById('detailCover');
-  const actEl   = document.getElementById('detailActions');
-
-  if (titleEl) titleEl.textContent = prod.title || '';
-  if (priceEl) priceEl.textContent = prod.price || '';
-  if (descEl)  descEl.textContent  = prod.description || 'Bu ürün için henüz açıklama eklenmemiş.';
-  if (badgeEl) badgeEl.textContent = prod.category === 'Satış Ortaklığı' ? 'AFFİLİATE' : (prod.category || '');
-  if (coverEl && typeof getCoverStyle === 'function') coverEl.setAttribute('style', getCoverStyle(prod));
-  if (actEl) {
-    let html = '';
-    if (prod.link) {
-      const safeLink = String(prod.link).replace(/"/g, '&quot;');
-      html += `<a href="${safeLink}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">Ürüne / Fırsata Git</a>`;
-      html += `<button class="btn btn-outline btn-full" onclick="navigator.clipboard.writeText('${safeLink}')">Linki Kopyala</button>`;
+    if (!prod) {
+      alert('Urun bulunamadi: ' + id);
+      return;
     }
-    actEl.innerHTML = html;
+
+    const dm = document.getElementById('detailModal');
+    if (!dm) {
+      alert('detailModal yok!');
+      return;
+    }
+
+    const setTxt = (eid, val) => { const el = document.getElementById(eid); if (el) el.textContent = val; };
+    setTxt('detailTitle', prod.title || '');
+    setTxt('detailPrice', prod.price || '');
+    setTxt('detailDesc', prod.description || 'Bu ürün için henüz açıklama eklenmemiş.');
+    setTxt('detailBadge', prod.category === 'Satış Ortaklığı' ? 'AFFİLİATE' : (prod.category || ''));
+    const coverEl = document.getElementById('detailCover');
+    if (coverEl && typeof getCoverStyle === 'function') coverEl.setAttribute('style', getCoverStyle(prod));
+
+    const actEl = document.getElementById('detailActions');
+    if (actEl) {
+      let h = '';
+      if (prod.link) {
+        const safe = String(prod.link).replace(/"/g, '&quot;');
+        h += `<a href="${safe}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">Ürüne / Fırsata Git</a>`;
+        h += `<button type="button" class="btn btn-outline btn-full" onclick="navigator.clipboard.writeText('${safe}')">Linki Kopyala</button>`;
+      }
+      actEl.innerHTML = h;
+    }
+
+    dm.classList.add('open');
+    dm.style.cssText = 'position:fixed!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;background:rgba(0,0,0,0.78)!important;opacity:1!important;visibility:visible!important;z-index:2147483647!important;pointer-events:auto!important;';
   }
 
-  dm.classList.add('open');
-  dm.style.cssText = 'position:fixed!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;background:rgba(0,0,0,0.75)!important;opacity:1!important;visibility:visible!important;z-index:999999!important;pointer-events:auto!important;';
-}, true);
+  document.addEventListener('click', bsOpenCard, true);
+
+  // Kapatma garantisi
+  document.addEventListener('click', function(e) {
+    const dm = document.getElementById('detailModal');
+    if (!dm || !dm.classList.contains('open')) return;
+    if (e.target === dm || e.target.closest('.modal-close')) {
+      dm.classList.remove('open');
+      dm.style.display = 'none';
+    }
+  }, true);
+})();
 </script>
 
 </body>
