@@ -834,6 +834,27 @@
     })();
   </script>
 <script src="./ui-upgrade.js?v=12" defer></script>
-  <script src="./portal-v13.js?v=20" defer></script>
+  <script src="./portal-v13.js?v=21" defer></script>
+
+<script>
+document.addEventListener('click', function(e) {
+  const card = e.target.closest('.card');
+  if (card) {
+    const oc = card.getAttribute('onclick') || '';
+    const m = oc.match(/openDetail\('([^']+)'\)/);
+    if (m) {
+      e.preventDefault();
+      e.stopPropagation();
+      const id = m[1];
+      if (typeof openDetail === 'function') {
+        openDetail(id);
+      } else {
+        alert('openDetail bulunamadi!');
+      }
+    }
+  }
+}, true);
+</script>
+
 </body>
 </html>
