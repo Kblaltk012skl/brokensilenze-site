@@ -633,3 +633,28 @@ if (!document.getElementById("siteFooter")) {
   }
   setTimeout(dedup, 300);
 })();
+
+(() => {
+  if (window.__BS_HIDE_OLD_BAR__) return;
+  window.__BS_HIDE_OLD_BAR__ = true;
+
+  const hideOld = () => {
+    const ann = document.querySelector(".announcement");
+    if (!ann) return;
+    let prev = ann.previousElementSibling;
+    while (prev && !prev.classList.contains("bs-topbar-strip") && !prev.classList.contains("lang-switch")) {
+      const nextPrev = prev.previousElementSibling;
+      if (prev.tagName !== "SCRIPT" && prev.tagName !== "STYLE") {
+        prev.style.display = "none";
+      }
+      prev = nextPrev;
+    }
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", hideOld, { once: true });
+  } else {
+    hideOld();
+  }
+  setTimeout(hideOld, 200);
+})();
