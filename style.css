@@ -115,3 +115,4 @@ body { background: #0a0a0f; color: #f1f1f7; min-height: 100vh; }
   .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .card-cover { height: 120px; }
 }
+* { -webkit-tap-highlight-color: transparent; }
