@@ -109,3 +109,49 @@ if (!document.getElementById("siteFooter")) {
   ft.innerHTML = `© 2026 <strong style="color:#cbd5e1;">BROKENSILENZE</strong> · Tüm hakları saklıdır.`;
   document.body.appendChild(ft);
 }
+
+(() => {
+  if (window.__BS_I18N_INIT__) return;
+  window.__BS_I18N_INIT__ = true;
+  const I18N = {
+    tr: {
+      title: "BROKENSILENZE – Dijital Ürün Vitrini & Yapay Zeka Kaynakları",
+      desc: "İçerik üreticileri ve dijital girişimciler için seçilmiş satış ortaklığı ürünleri, yapay zeka araçları ve ücretsiz dijital kaynaklar.",
+      heroTitle: "BROKENSILENZE",
+      heroSub: "Seçilmiş yapay zeka araçları, dijital ürünler ve başlangıç kaynakları."
+    },
+    en: {
+      title: "BROKENSILENZE – Digital Product Showcase & AI Resources",
+      desc: "Curated affiliate products, AI tools, and free digital resources for creators and builders.",
+      heroTitle: "BROKENSILENZE",
+      heroSub: "Curated AI tools, digital products, and starter resources."
+    }
+  };
+  const params = new URLSearchParams(location.search);
+  const initial = (params.get("lang") || localStorage.getItem("bs_lang") || "tr") === "en" ? "en" : "tr";
+  function applyLang(next) {
+    const t = I18N[next] || I18N.tr;
+    localStorage.setItem("bs_lang", next);
+    document.documentElement.lang = next;
+    document.title = t.title;
+    const setMeta = (sel, val) => { const el = document.querySelector(sel); if (el) el.setAttribute("content", val); };
+    setMeta('meta[name="description"]', t.desc);
+    setMeta('meta[property="og:title"]', t.title);
+    setMeta('meta[property="og:description"]', t.desc);
+    setMeta('meta[property="og:locale"]', next === "en" ? "en_US" : "tr_TR");
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const k = el.getAttribute("data-i18n");
+      if (t[k]) el.textContent = t[k];
+    });
+    document.querySelectorAll(".lang-switch button").forEach((b) => b.classList.toggle("is-active", b.dataset.lang === next));
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".lang-switch button[data-lang]");
+    if (b) applyLang(b.dataset.lang);
+  });
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => applyLang(initial));
+  } else {
+    applyLang(initial);
+  }
+})();
