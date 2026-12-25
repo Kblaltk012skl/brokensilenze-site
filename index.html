@@ -699,6 +699,7 @@
     }
 
     function openDetail(id) {
+  try {
       const p = allProducts.find(x => String(x.id) === String(id));
       if (!p) return;
 
@@ -719,7 +720,17 @@
         html += `<button class="btn btn-danger btn-full" onclick="deleteProduct('${p.id}')">Vitrinden Sil</button>`;
       }
       actions.innerHTML = html;
-      openModal('detailModal');
+      const dm = document.getElementById('detailModal');
+    if (dm) {
+      dm.classList.add('open');
+      dm.style.display = 'flex';
+      dm.style.opacity = '1';
+      dm.style.visibility = 'visible';
+      dm.style.zIndex = '99999';
+    }
+  } catch (err) {
+    alert('Hata: ' + err.message);
+  }
     }
 
     function copyLink(link) {
@@ -823,6 +834,6 @@
     })();
   </script>
 <script src="./ui-upgrade.js?v=12" defer></script>
-  <script src="./portal-v13.js?v=19" defer></script>
+  <script src="./portal-v13.js?v=20" defer></script>
 </body>
 </html>
