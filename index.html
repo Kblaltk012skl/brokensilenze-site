@@ -441,6 +441,30 @@ html, body { max-width: 100%; overflow-x: hidden; margin: 0; padding: 0; }
 
 .tr-card { display: flex; flex-direction: column; }
 .tr-action { margin-top: auto; }
+
+.tr-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.tr-filter-btn {
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.tr-filter-btn.active {
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  color: #fff;
+  border-color: transparent;
+}
+
 </style>
 </head>
 <body>
@@ -472,6 +496,12 @@ html, body { max-width: 100%; overflow-x: hidden; margin: 0; padding: 0; }
     <span class="tab-icon">🛍️</span>
     <div class="tab-text"><strong>Türkiye (TL)</strong><span>Giyim, Ayakkabı & Fırsatlar</span></div>
   </button>
+</div>
+<div class="tr-filters">
+  <button type="button" class="tr-filter-btn active" onclick="filterTR('all', this)">Tümü</button>
+  <button type="button" class="tr-filter-btn" onclick="filterTR('elektronik', this)">Elektronik</button>
+  <button type="button" class="tr-filter-btn" onclick="filterTR('ayakkabi', this)">Ayakkabı</button>
+  <button type="button" class="tr-filter-btn" onclick="filterTR('giyim', this)">Giyim</button>
 </div>
 <div id="turkiye-vitrin" class="tr-grid">
   <div class="tr-card">
@@ -898,6 +928,18 @@ function switchTab(target) {
     if (trGrid) trGrid.style.display = "grid";
     if (mainEl) mainEl.style.display = "none";
   }
+}
+</script>
+
+
+<script>
+function filterTR(cat, btn) {
+  document.querySelectorAll('.tr-filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.tr-card').forEach(card => {
+    const c = card.getAttribute('data-cat');
+    card.style.display = (cat === 'all' || c === cat) ? 'flex' : 'none';
+  });
 }
 </script>
 
