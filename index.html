@@ -1051,5 +1051,119 @@ function switchTab(target) {
 })();
 </script>
 
+<!-- Nexorin TR/EN/RU Dil Secici -->
+<style>
+#nx-lang-wrap {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 9999;
+}
+#nx-lang-select {
+  background: rgba(20, 15, 35, 0.92);
+  color: #ffffff;
+  border: 1px solid rgba(168, 85, 247, 0.55);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+#nx-lang-select option {
+  background: #140f23;
+  color: #ffffff;
+}
+</style>
+<div id="nx-lang-wrap">
+  <select id="nx-lang-select" aria-label="Language">
+    <option value="tr">🇹🇷 TR</option>
+    <option value="en">🇬🇧 EN</option>
+    <option value="ru">🇷🇺 RU</option>
+  </select>
+</div>
+<script>
+(function() {
+  const dict = {
+    en: {
+      "Yeni dijital ürünler, yapay zeka araçları ve ücretsiz kaynaklar yayında!": "New digital products, AI tools and free resources are live!",
+      "Giriş Yap": "Log In",
+      "Kayıt Ol": "Sign Up",
+      "Ürün veya araç ara...": "Search products or tools...",
+      "Global (USD)": "Global (USD)",
+      "Dijital & AI Ürünler": "Digital & AI Products",
+      "Türkiye (TL)": "Turkey (TRY)",
+      "Giyim, Ayakkabı & Fırsatlar": "Clothing, Shoes & Deals",
+      "Tümü": "All",
+      "Elektronik": "Electronics",
+      "Ayakkabı": "Shoes",
+      "Giyim": "Clothing",
+      "Fırsatı Gör →": "View Deal →",
+      "Fırsatı Gör": "View Deal"
+    },
+    ru: {
+      "Yeni dijital ürünler, yapay zeka araçları ve ücretsiz kaynaklar yayında!": "Новые цифровые продукты, ИИ-инструменты и бесплатные ресурсы уже доступны!",
+      "Giriş Yap": "Войти",
+      "Kayıt Ol": "Регистрация",
+      "Ürün veya araç ara...": "Поиск товаров или инструментов...",
+      "Global (USD)": "Global (USD)",
+      "Dijital & AI Ürünler": "Цифровые и ИИ продукты",
+      "Türkiye (TL)": "Турция (TRY)",
+      "Giyim, Ayakkabı & Fırsatlar": "Одежда, обувь и скидки",
+      "Tümü": "Все",
+      "Elektronik": "Электроника",
+      "Ayakkabı": "Обувь",
+      "Giyim": "Одежда",
+      "Fırsatı Gör →": "Смотреть →",
+      "Fırsatı Gör": "Смотреть"
+    }
+  };
+
+  // Orijinal Türkçe metinleri bir kez sakla
+  const originalTexts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+  let node;
+  while ((node = walker.nextNode())) {
+    const t = node.nodeValue.trim();
+    if (t && (dict.en[t] || dict.ru[t])) {
+      originalTexts.push({ node, tr: t });
+    }
+  }
+  const originalPlaceholders = [];
+  document.querySelectorAll("input[placeholder]").forEach(inp => {
+    const p = inp.getAttribute("placeholder").trim();
+    if (dict.en[p] || dict.ru[p]) {
+      originalPlaceholders.push({ el: inp, tr: p });
+    }
+  });
+
+  function applyLang(lang) {
+    originalTexts.forEach(item => {
+      if (lang === "tr") {
+        item.node.nodeValue = item.node.nodeValue.replace(item.node.nodeValue.trim(), item.tr);
+      } else if (dict[lang] && dict[lang][item.tr]) {
+        item.node.nodeValue = item.node.nodeValue.replace(item.node.nodeValue.trim(), dict[lang][item.tr]);
+      }
+    });
+    originalPlaceholders.forEach(item => {
+      item.el.setAttribute("placeholder", lang === "tr" ? item.tr : (dict[lang][item.tr] || item.tr));
+    });
+    localStorage.setItem("nx_lang", lang);
+    document.documentElement.lang = lang;
+  }
+
+  const sel = document.getElementById("nx-lang-select");
+  const saved = localStorage.getItem("nx_lang") || "tr";
+  sel.value = saved;
+  if (saved !== "tr") applyLang(saved);
+
+  sel.addEventListener("change", function() {
+    applyLang(this.value);
+  });
+})();
+</script>
+
 </body>
 </html>
