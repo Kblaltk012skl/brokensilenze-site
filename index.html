@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Nexorin | Dijital Ürün, Yapay Zeka Araçları & Fırsat Vitrini</title>
+  <title>Nexorin | Dijital Ürün, Yapay Zeka Araçları & Seçilmiş Fırsatlar & Dijital Kaynaklar</title>
   <meta name="description" content="Nexorin: En iyi dijital ürünler, yapay zeka araçları, e-kitaplar ve ücretsiz kaynaklar tek vitrinde.">
-  <meta property="og:title" content="Nexorin — Dijital Ürün & Fırsat Vitrini" />
+  <meta property="og:title" content="Nexorin — Dijital Ürün & Seçilmiş Fırsatlar & Dijital Kaynaklar" />
   <meta property="og:description" content="Doğrulanmış dijital ürünler, yapay zeka araçları ve ücretsiz başlangıç kaynakları tek adreste." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#7c3aed" />
@@ -508,12 +508,25 @@ html, body { max-width: 100%; overflow-x: hidden; margin: 0; padding: 0; }
   box-sizing: border-box !important;
 }
 </style>
+<style id="nx-clean-ui">
+/* Üst duyuru şeridini kaldır */
+.top-banner, .announcement-bar, .banner, .promo-bar {
+  display: none !important;
+}
+/* Dil butonunu üstte temiz konumlandır */
+#nx-lang-wrap {
+  top: 10px !important;
+  left: 10px !important;
+}
+/* Navbar logosunun dil butonuyla çakışmaması için hafif boşluk */
+header, nav, .navbar {
+  padding-top: 42px !important;
+}
+</style>
 </head>
 <body>
 
-  <div class="announcement">
-    🚀 Yeni dijital ürünler, yapay zeka araçları ve ücretsiz kaynaklar yayında!
-  </div>
+  
 
   <header>
     <div class="nav-inner">
@@ -580,8 +593,8 @@ html, body { max-width: 100%; overflow-x: hidden; margin: 0; padding: 0; }
 
 <main>
     <section class="hero">
-      <h1>Nexorin: Dijital Ürün <h1>Dijital Ürün & Fırsat Vitrini</h1> Fırsat Vitrini</h1>
-      <p>İçerik üreticileri, girişimciler ve dijital dünyada büyümek isteyenler için seçilmiş kaynaklar.</p>
+      <h1>Nexorin: Dijital Ürün <h1>Dijital Ürün & Seçilmiş Fırsatlar & Dijital Kaynaklar</h1> Seçilmiş Fırsatlar & Dijital Kaynaklar</h1>
+      
     </section>
 
     <div class="filters" id="categoryFilters">
@@ -938,7 +951,7 @@ html, body { max-width: 100%; overflow-x: hidden; margin: 0; padding: 0; }
   </script>
 
 <footer style="max-width:1100px;margin:48px auto 24px;padding:24px 16px;border-top:1px solid rgba(255,255,255,0.08);text-align:center;color:#9ca3af;font-size:13px;line-height:1.6;">
-  <p style="margin:0 0 8px;color:#e5e7eb;font-weight:600;">Nexorin — Dijital Ürün, Yapay Zeka Araçları & Fırsat Vitrini</p>
+  <p style="margin:0 0 8px;color:#e5e7eb;font-weight:600;">Nexorin — Dijital Ürün, Yapay Zeka Araçları & Seçilmiş Fırsatlar & Dijital Kaynaklar</p>
   <p style="margin:0 0 12px;">Bu platformdaki bazı bağlantılar satış ortaklığı (affiliate) içerir. Bağlantılar üzerinden yapılan alışverişlerde size ek bir maliyet yansımadan komisyon kazanabiliriz.</p>
   <button onclick="shareNexorin()" style="background:rgba(255,255,255,0.06);color:#f3f4f6;border:1px solid rgba(255,255,255,0.12);padding:8px 16px;border-radius:999px;font-size:13px;cursor:pointer;">🔗 Vitrini Arkadaşınla Paylaş</button>
   <p style="margin:36px 0 0;font-size:12px;color:#6b7280;">© 2026 Nexorin — Tüm hakları saklıdır.</p>
@@ -1154,7 +1167,7 @@ function switchTab(target) {
       "Dijital & AI Ürünler": "Digital & AI Products",
       "Türkiye (TL)": "Turkey (TRY)",
       "Giyim, Ayakkabı & Fırsatlar": "Clothing, Shoes & Deals",
-      "Fırsat Vitrini": "Deal Showcase",
+      "Seçilmiş Fırsatlar & Dijital Kaynaklar": "Curated Deals & Digital Resources",
       "Satış Ortaklığı": "Affiliate",
       "Yapay Zeka & Araçlar": "AI & Tools",
       "Ücretsiz Kaynaklar": "Free Resources",
@@ -1174,7 +1187,7 @@ function switchTab(target) {
       "Dijital & AI Ürünler": "Цифровые и ИИ продукты",
       "Türkiye (TL)": "Турция (TRY)",
       "Giyim, Ayakkabı & Fırsatlar": "Одежда, обувь и скидки",
-      "Fırsat Vitrini": "Витрина скидок",
+      "Seçilmiş Fırsatlar & Dijital Kaynaklar": "Лучшие скидки и цифровые ресурсы",
       "Satış Ortaklığı": "Партнёрка",
       "Yapay Zeka & Araçlar": "ИИ и инструменты",
       "Ücretsiz Kaynaklar": "Бесплатные ресурсы",
