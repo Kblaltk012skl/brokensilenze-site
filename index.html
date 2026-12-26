@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Nexorin | Dijital Ürün, Yapay Zeka Araçları & Fırsat Vitrini</title>
   <meta name="description" content="Nexorin: En iyi dijital ürünler, yapay zeka araçları, e-kitaplar ve ücretsiz kaynaklar tek vitrinde.">
   <meta property="og:title" content="Nexorin — Dijital Ürün & Fırsat Vitrini" />
@@ -425,6 +425,13 @@
 .tr-action { display: flex; align-items: center; justify-content: space-between; }
 .tr-price { font-weight: bold; color: #ffae42; }
 .btn-tr { background: linear-gradient(135deg, #f27a1a 0%, #ff5722 100%); color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: bold; text-decoration: none; }
+
+
+html, body { max-width: 100%; overflow-x: hidden; margin: 0; padding: 0; }
+*, *::before, *::after { box-sizing: border-box; }
+.tabs-container { width: calc(100% - 24px); max-width: 900px; margin: 16px auto; }
+.tr-grid { width: 100%; max-width: 1100px; margin: 16px auto; padding: 0 12px; box-sizing: border-box; grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 480px) { .tr-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } .tr-info h3 { font-size: 0.85rem; } }
 
 </style>
 </head>
