@@ -960,15 +960,76 @@ function switchTab(target) {
 </script>
 
 
+
+
+
 <script>
-function filterTR(cat, btn) {
-  document.querySelectorAll('.tr-filter-btn').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  document.querySelectorAll('.tr-card').forEach(card => {
-    const c = card.getAttribute('data-cat');
-    card.style.display = (cat === 'all' || c === cat) ? 'flex' : 'none';
+(function() {
+  let activeTRCat = 'all';
+
+  // Arama çubuğunu bul
+  const searchInput = document.querySelector('input[type="search"], input[type="text"], input[placeholder*="ara" i], input[placeholder*="Ara" i]');
+  const trGrid = document.getElementById('turkiye-vitrin');
+
+  function normTR(text) {
+    return (text || '').toLocaleLowerCase('tr-TR').trim();
+  }
+
+  function isTRActive() {
+    if (!trGrid) return false;
+    return window.getComputedStyle(trGrid).display !== 'none';
+  }
+
+  function applyTRFilter() {
+    const q = normTR(searchInput ? searchInput.value : '');
+    document.querySelectorAll('.tr-card').forEach(card => {
+      const cat = card.getAttribute('data-cat') || 'all';
+      const matchesCat = (activeTRCat === 'all' || cat === activeTRCat);
+      const matchesSearch = !q || normTR(card.textContent).includes(q);
+      card.style.display = (matchesCat && matchesSearch) ? 'flex' : 'none';
+    });
+  }
+
+  function applyGlobalFilter() {
+    const q = normTR(searchInput ? searchInput.value : '');
+    // Türkiye dışındaki olası ürün kartları
+    document.querySelectorAll('.card, .product-card, .item-card').forEach(card => {
+      if (trGrid && trGrid.contains(card)) return;
+      const matchesSearch = !q || normTR(card.textContent).includes(q);
+      card.style.display = matchesSearch ? '' : 'none';
+    });
+  }
+
+  // Kategori butonları için global fonksiyon
+  window.filterTR = function(cat, btn) {
+    activeTRCat = cat || 'all';
+    document.querySelectorAll('.tr-filter-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    applyTRFilter();
+  };
+
+  if (searchInput) {
+    searchInput.addEventListener('input', function() {
+      if (isTRActive()) {
+        applyTRFilter();
+      } else {
+        applyGlobalFilter();
+      }
+    });
+  }
+
+  // Sekme değiştiğinde arama çubuğunu aktif sekmeye göre yeniden uygula
+  document.addEventListener('click', function() {
+    setTimeout(function() {
+      if (!searchInput) return;
+      if (isTRActive()) {
+        applyTRFilter();
+      } else if (searchInput.value.trim() !== '') {
+        applyGlobalFilter();
+      }
+    }, 60);
   });
-}
+})();
 </script>
 
 </body>
