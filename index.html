@@ -1051,41 +1051,99 @@ function switchTab(target) {
 })();
 </script>
 
+
+
 <!-- Nexorin TR/EN/RU Dil Secici -->
 <style>
 #nx-lang-wrap {
   position: fixed;
-  top: 10px;
-  left: 10px;
+  top: 8px;
+  left: 8px;
   z-index: 9999;
+  font-family: inherit;
 }
-#nx-lang-select {
-  background: rgba(20, 15, 35, 0.92);
-  color: #ffffff;
-  border: 1px solid rgba(168, 85, 247, 0.55);
+#nx-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(18, 12, 34, 0.65);
+  color: #fff;
+  border: 1px solid rgba(168, 85, 247, 0.5);
   border-radius: 999px;
-  padding: 5px 10px;
-  font-size: 12px;
+  padding: 4px 9px;
+  font-size: 11px;
   font-weight: 600;
-  outline: none;
   cursor: pointer;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+  transition: all 0.2s ease;
 }
-#nx-lang-select option {
-  background: #140f23;
-  color: #ffffff;
+#nx-lang-btn .nx-arrow {
+  font-size: 9px;
+  opacity: 0.85;
+  transition: transform 0.2s ease;
+}
+#nx-lang-wrap.open #nx-lang-btn .nx-arrow {
+  transform: rotate(180deg);
+}
+#nx-lang-menu {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  min-width: 72px;
+  background: rgba(18, 12, 34, 0.78);
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  border-radius: 12px;
+  padding: 4px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(-6px) scale(0.95);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+#nx-lang-wrap.open #nx-lang-menu {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.nx-lang-opt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #f3f0ff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease;
+}
+.nx-lang-opt:hover,
+.nx-lang-opt.active {
+  background: rgba(168, 85, 247, 0.35);
 }
 </style>
 <div id="nx-lang-wrap">
-  <select id="nx-lang-select" aria-label="Language">
-    <option value="tr">🇹🇷 TR</option>
-    <option value="en">🇬🇧 EN</option>
-    <option value="ru">🇷🇺 RU</option>
-  </select>
+  <button id="nx-lang-btn" type="button" aria-label="Language">
+    <span id="nx-lang-current">🇹🇷 TR</span>
+    <span class="nx-arrow">▾</span>
+  </button>
+  <div id="nx-lang-menu">
+    <button class="nx-lang-opt" type="button" data-lang="tr">🇹🇷 TR</button>
+    <button class="nx-lang-opt" type="button" data-lang="en">🇬🇧 EN</button>
+    <button class="nx-lang-opt" type="button" data-lang="ru">🇷🇺 RU</button>
+  </div>
 </div>
 <script>
 (function() {
+  const labels = { tr: "🇹🇷 TR", en: "🇬🇧 EN", ru: "🇷🇺 RU" };
   const dict = {
     en: {
       "Yeni dijital ürünler, yapay zeka araçları ve ücretsiz kaynaklar yayında!": "New digital products, AI tools and free resources are live!",
@@ -1096,6 +1154,10 @@ function switchTab(target) {
       "Dijital & AI Ürünler": "Digital & AI Products",
       "Türkiye (TL)": "Turkey (TRY)",
       "Giyim, Ayakkabı & Fırsatlar": "Clothing, Shoes & Deals",
+      "Fırsat Vitrini": "Deal Showcase",
+      "Satış Ortaklığı": "Affiliate",
+      "Yapay Zeka & Araçlar": "AI & Tools",
+      "Ücretsiz Kaynaklar": "Free Resources",
       "Tümü": "All",
       "Elektronik": "Electronics",
       "Ayakkabı": "Shoes",
@@ -1112,6 +1174,10 @@ function switchTab(target) {
       "Dijital & AI Ürünler": "Цифровые и ИИ продукты",
       "Türkiye (TL)": "Турция (TRY)",
       "Giyim, Ayakkabı & Fırsatlar": "Одежда, обувь и скидки",
+      "Fırsat Vitrini": "Витрина скидок",
+      "Satış Ortaklığı": "Партнёрка",
+      "Yapay Zeka & Araçlar": "ИИ и инструменты",
+      "Ücretsiz Kaynaklar": "Бесплатные ресурсы",
       "Tümü": "Все",
       "Elektronik": "Электроника",
       "Ayakkabı": "Обувь",
@@ -1121,7 +1187,6 @@ function switchTab(target) {
     }
   };
 
-  // Orijinal Türkçe metinleri bir kez sakla
   const originalTexts = [];
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
   let node;
@@ -1139,29 +1204,41 @@ function switchTab(target) {
     }
   });
 
+  const wrap = document.getElementById("nx-lang-wrap");
+  const btn = document.getElementById("nx-lang-btn");
+  const current = document.getElementById("nx-lang-current");
+  const opts = document.querySelectorAll(".nx-lang-opt");
+
   function applyLang(lang) {
     originalTexts.forEach(item => {
-      if (lang === "tr") {
-        item.node.nodeValue = item.node.nodeValue.replace(item.node.nodeValue.trim(), item.tr);
-      } else if (dict[lang] && dict[lang][item.tr]) {
-        item.node.nodeValue = item.node.nodeValue.replace(item.node.nodeValue.trim(), dict[lang][item.tr]);
-      }
+      const target = lang === "tr" ? item.tr : (dict[lang] && dict[lang][item.tr] ? dict[lang][item.tr] : item.tr);
+      item.node.nodeValue = item.node.nodeValue.replace(item.node.nodeValue.trim(), target);
     });
     originalPlaceholders.forEach(item => {
       item.el.setAttribute("placeholder", lang === "tr" ? item.tr : (dict[lang][item.tr] || item.tr));
     });
+    current.textContent = labels[lang] || labels.tr;
+    opts.forEach(o => o.classList.toggle("active", o.dataset.lang === lang));
     localStorage.setItem("nx_lang", lang);
     document.documentElement.lang = lang;
   }
 
-  const sel = document.getElementById("nx-lang-select");
-  const saved = localStorage.getItem("nx_lang") || "tr";
-  sel.value = saved;
-  if (saved !== "tr") applyLang(saved);
-
-  sel.addEventListener("change", function() {
-    applyLang(this.value);
+  btn.addEventListener("click", function(e) {
+    e.stopPropagation();
+    wrap.classList.toggle("open");
   });
+  opts.forEach(opt => {
+    opt.addEventListener("click", function() {
+      applyLang(this.dataset.lang);
+      wrap.classList.remove("open");
+    });
+  });
+  document.addEventListener("click", function(e) {
+    if (!wrap.contains(e.target)) wrap.classList.remove("open");
+  });
+
+  const saved = localStorage.getItem("nx_lang") || "tr";
+  applyLang(saved);
 })();
 </script>
 
