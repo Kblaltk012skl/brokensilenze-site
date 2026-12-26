@@ -985,7 +985,10 @@ function switchTab(target) {
     document.querySelectorAll('.tr-card').forEach(card => {
       const cat = card.getAttribute('data-cat') || 'all';
       const matchesCat = (activeTRCat === 'all' || cat === activeTRCat);
-      const matchesSearch = !q || normTR(card.textContent).includes(q);
+      const catNorm = normTR(card.getAttribute('data-cat') || '').replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c');
+      const qClean = q.replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c');
+      const textClean = normTR(card.textContent).replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c');
+      const matchesSearch = !qClean || textClean.includes(qClean) || catNorm.includes(qClean);
       card.style.display = (matchesCat && matchesSearch) ? 'flex' : 'none';
     });
   }
