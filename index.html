@@ -789,5 +789,23 @@
       await loadProducts();
     })();
   </script>
+
+<footer style="max-width:1100px;margin:48px auto 24px;padding:24px 16px;border-top:1px solid rgba(255,255,255,0.08);text-align:center;color:#9ca3af;font-size:13px;line-height:1.6;">
+  <p style="margin:0 0 8px;color:#e5e7eb;font-weight:600;">Nexorin — Dijital Ürün, Yapay Zeka Araçları & Fırsat Vitrini</p>
+  <p style="margin:0 0 12px;">Bu platformdaki bazı bağlantılar satış ortaklığı (affiliate) içerir. Bağlantılar üzerinden yapılan alışverişlerde size ek bir maliyet yansımadan komisyon kazanabiliriz.</p>
+  <button onclick="shareNexorin()" style="background:rgba(255,255,255,0.06);color:#f3f4f6;border:1px solid rgba(255,255,255,0.12);padding:8px 16px;border-radius:999px;font-size:13px;cursor:pointer;">🔗 Vitrini Arkadaşınla Paylaş</button>
+</footer>
+<script>
+function shareNexorin() {
+  const url = window.location.href.split("?")[0];
+  if (navigator.share) {
+    navigator.share({ title: "Nexorin", text: "Seçilmiş dijital ürünler ve yapay zeka araçları vitrini:", url: url });
+  } else {
+    navigator.clipboard.writeText(url);
+    if (typeof showToast === "function") showToast("Vitrin bağlantısı panoya kopyalandı!", "success");
+    else alert("Bağlantı kopyalandı: " + url);
+  }
+}
+</script>
 </body>
 </html>
