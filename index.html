@@ -408,6 +408,24 @@
       .card-desc { display: none; }
     }
   *, *::before, *::after { -webkit-tap-highlight-color: transparent !important; outline: none !important; -webkit-user-select: none; user-select: none; }
+
+.tabs-container { display: flex; gap: 12px; margin: 20px auto; max-width: 900px; padding: 4px; background: rgba(26, 21, 44, 0.6); border-radius: 14px; border: 1px solid rgba(138, 43, 226, 0.3); }
+.tab-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 16px; background: transparent; border: none; border-radius: 10px; cursor: pointer; color: #b3b3cc; transition: all 0.3s ease; }
+.tab-btn.active { background: linear-gradient(135deg, #8a2be2 0%, #4b0082 100%); color: #fff; box-shadow: 0 4px 15px rgba(138, 43, 226, 0.4); }
+.tab-icon { font-size: 1.3rem; }
+.tab-text { display: flex; flex-direction: column; align-items: flex-start; font-size: 0.85rem; }
+.tab-text strong { font-size: 0.95rem; }
+.tab-text span { font-size: 0.7rem; opacity: 0.75; }
+.tr-grid { display: none; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; max-width: 1100px; margin: 20px auto; padding: 0 16px; }
+.tr-card { background: rgba(26, 21, 44, 0.85); border: 1px solid rgba(255, 102, 0, 0.35); border-radius: 14px; overflow: hidden; }
+.tr-card img { width: 100%; height: 160px; object-fit: cover; display: block; }
+.tr-badge { display: inline-block; margin: 10px 12px 0; padding: 3px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: bold; background: linear-gradient(135deg, #ff6000 0%, #ff8800 100%); color: #fff; }
+.tr-info { padding: 12px; color: #fff; }
+.tr-info h3 { font-size: 0.95rem; margin: 6px 0 12px; }
+.tr-action { display: flex; align-items: center; justify-content: space-between; }
+.tr-price { font-weight: bold; color: #ffae42; }
+.btn-tr { background: linear-gradient(135deg, #f27a1a 0%, #ff5722 100%); color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: bold; text-decoration: none; }
+
 </style>
 </head>
 <body>
@@ -429,7 +447,37 @@
     </div>
   </header>
 
-  <main>
+  
+<div class="tabs-container">
+  <button class="tab-btn active" onclick="switchTab('global')">
+    <span class="tab-icon">🌐</span>
+    <div class="tab-text"><strong>Global (USD)</strong><span>Dijital & AI Ürünler</span></div>
+  </button>
+  <button class="tab-btn" onclick="switchTab('turkiye')">
+    <span class="tab-icon">🛍️</span>
+    <div class="tab-text"><strong>Türkiye (TL)</strong><span>Giyim, Ayakkabı & Fırsatlar</span></div>
+  </button>
+</div>
+<div id="turkiye-vitrin" class="tr-grid">
+  <div class="tr-card">
+    <img src="https://images.pexels.com/photos/1598505/pexels-photo-1598505.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Erkek Sneaker">
+    <span class="tr-badge">TRENDYOL / AMAZON</span>
+    <div class="tr-info">
+      <h3>Erkek Sneaker Spor Ayakkabı (Çok Satanlar)</h3>
+      <div class="tr-action"><span class="tr-price">₺1.249,00</span><a href="#" target="_blank" class="btn-tr">Fırsatı Gör →</a></div>
+    </div>
+  </div>
+  <div class="tr-card">
+    <img src="https://images.pexels.com/photos/1183266/pexels-photo-1183266.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Oversize Sweatshirt">
+    <span class="tr-badge">GİYİM & TRENDYOL</span>
+    <div class="tr-info">
+      <h3>Oversize Basic Kapüşonlu Sweatshirt</h3>
+      <div class="tr-action"><span class="tr-price">₺489,00</span><a href="#" target="_blank" class="btn-tr">Fırsatı Gör →</a></div>
+    </div>
+  </div>
+</div>
+
+<main>
     <section class="hero">
       <h1>Nexorin: Dijital Ürün <h1>Dijital Ürün & Fırsat Vitrini</h1> Fırsat Vitrini</h1>
       <p>İçerik üreticileri, girişimciler ve dijital dünyada büyümek isteyenler için seçilmiş kaynaklar.</p>
@@ -807,5 +855,24 @@ function shareNexorin() {
   }
 }
 </script>
+
+<script>
+function switchTab(target) {
+  const btns = document.querySelectorAll(".tab-btn");
+  btns.forEach(b => b.classList.remove("active"));
+  const trGrid = document.getElementById("turkiye-vitrin");
+  const mainEl = document.querySelector("main") || document.querySelector(".grid") || document.querySelector(".products");
+  if (target === "global") {
+    btns[0].classList.add("active");
+    if (trGrid) trGrid.style.display = "none";
+    if (mainEl) mainEl.style.display = "";
+  } else {
+    btns[1].classList.add("active");
+    if (trGrid) trGrid.style.display = "grid";
+    if (mainEl) mainEl.style.display = "none";
+  }
+}
+</script>
+
 </body>
 </html>
